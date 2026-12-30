@@ -134,10 +134,25 @@ footer{background:#071f3d;color:#dce8f6;text-align:center;padding:22px 6%;font-s
 </div>
 </section>
 <section class="tint" id="apply">
-<h2 class="section-title">ఆన్‌లైన్‌లో సేవ కోసం సంప్రదించండి</h2>
-<p class="sub">మీ వివరాలు WhatsApp ద్వారా పంపండి. అవసరమైన పత్రాలను ముందుగా నిర్ధారించుకోండి.</p>
-<div style="text-align:center"><a class="btn primary" href="https://wa.me/919010222699?text=TEJA%20COMMUNICATION%20-%20Online%20Service%20Request">Start WhatsApp Application</a></div>
-<ol class="steps"><li>మీకు కావలసిన సేవ పేరు పంపండి.</li><li>మీ పేరు మరియు సంప్రదింపు నంబర్ తెలియజేయండి.</li><li>అవసరమైన పత్రాలు, ఫీజు వివరాలు సెంటర్‌తో నిర్ధారించుకోండి.</li><li>దరఖాస్తు స్థితి కోసం WhatsApp లేదా ఫోన్ ద్వారా సంప్రదించండి.</li></ol>
+<h2 class="section-title">🌾 FARMER ID DOWNLOAD APPLICATION</h2>
+<p class="sub">రైతు వివరాలు నమోదు చేసి WhatsApp ద్వారా అప్లికేషన్ పంపండి.</p>
+<div class="card" style="max-width:620px;margin:0 auto">
+<form id="farmerForm">
+<label for="farmerName"><strong>రైతు పేరు / Farmer Name</strong></label>
+<input id="farmerName" name="farmerName" required placeholder="రైతు పూర్తి పేరు" style="display:block;width:100%;padding:12px;margin:7px 0 16px;border:1px solid #cbd5e1;border-radius:8px">
+<label for="farmerMobile"><strong>మొబైల్ నంబర్ / Mobile Number</strong></label>
+<input id="farmerMobile" name="farmerMobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="10 అంకెల మొబైల్ నంబర్" style="display:block;width:100%;padding:12px;margin:7px 0 16px;border:1px solid #cbd5e1;border-radius:8px">
+<label for="farmerAadhaar"><strong>ఆధార్ కార్డు నంబర్ / Aadhaar Number</strong></label>
+<input id="farmerAadhaar" name="farmerAadhaar" type="password" inputmode="numeric" pattern="[0-9]{12}" maxlength="12" minlength="12" required autocomplete="off" placeholder="12 అంకెల ఆధార్ నంబర్" style="display:block;width:100%;padding:12px;margin:7px 0 16px;border:1px solid #cbd5e1;border-radius:8px">
+<label for="farmerVillage"><strong>గ్రామం / Village</strong></label>
+<input id="farmerVillage" name="farmerVillage" required placeholder="గ్రామం పేరు" style="display:block;width:100%;padding:12px;margin:7px 0 16px;border:1px solid #cbd5e1;border-radius:8px">
+<strong>కావలసిన సేవ / Select Service</strong>
+<label style="display:block;padding:10px 0"><input type="radio" name="farmerService" value="Farmer ID PDF Download - Rs.60" checked> Farmer ID PDF Download – ₹60</label>
+
+<button class="btn primary" type="submit" style="border:0;cursor:pointer;font-size:16px">WhatsApp ద్వారా అప్లికేషన్ పంపండి</button>
+<p style="font-size:13px;color:#64748b;margin:12px 0 0">గమనిక: ఆధార్ నంబర్ 12 అంకెలు నమోదు చేయండి. గోప్యత కోసం ఈ ఫీల్డ్ టైప్ చేస్తున్నప్పుడు దాచబడుతుంది; Submit చేసినప్పుడు WhatsApp సందేశంలో చేరుతుంది. అవసరం ఉన్నప్పుడే పంపండి.</p>
+</form>
+</div>
 </section>
 <section id="contact">
 <h2 class="section-title">మమ్మల్ని సంప్రదించండి</h2><p class="sub">We are here to help you</p>
@@ -151,6 +166,16 @@ footer{background:#071f3d;color:#dce8f6;text-align:center;padding:22px 6%;font-s
 <footer>© <span id="year"></span> TEJA COMMUNICATION MEE SEVA &amp; CSC CENTER. All rights reserved.</footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('farmerForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const name=document.getElementById('farmerName').value.trim();
+ const mobile=document.getElementById('farmerMobile').value.trim();
+ const aadhaar=document.getElementById('farmerAadhaar').value.trim();
+ const village=document.getElementById('farmerVillage').value.trim();
+ const service=document.querySelector('input[name=farmerService]:checked').value;
+ const message='TEJA COMMUNICATION - Farmer ID Application%0Aరైతు పేరు: '+encodeURIComponent(name)+'%0Aమొబైల్: '+encodeURIComponent(mobile)+'%0Aఆధార్ నంబర్: '+encodeURIComponent(aadhaar)+'%0Aగ్రామం: '+encodeURIComponent(village)+'%0Aసేవ: '+encodeURIComponent(service)+'%0A%0Aఅవసరమైన పత్రాలను ఇప్పుడు WhatsAppలో జత చేస్తున్నాను.';
+ window.open('https://wa.me/919010222699?text='+message,'_blank');
+});
 let english=false;
 function toggleLang(){
  english=!english;

@@ -136,20 +136,7 @@ footer{background:#071f3d;color:#dce8f6;text-align:center;padding:22px 6%;font-s
 </div>
 </section>
 <section class="tint" id="apply">
-<h2 class="section-title">FARMER ID DOWNLOAD APPLICATION</h2>
-<p class="sub">రైతులు వివరాలు నమోదు చేసి Farmer ID PDF కోసం WhatsApp ద్వారా అప్లై చేయండి.</p>
-<div class="card" id="farmer-id-apply" style="max-width:620px;margin:18px auto;padding:22px">
-<h3 style="margin-top:0;color:#123b67">🌾 Farmer ID Application Form</h3>
-<form id="farmerIdForm" onsubmit="sendFarmerIdApplication(event)" style="display:grid;gap:12px">
-<label style="font-weight:600">రైతు పూర్తి పేరు *<input id="farmerName" required maxlength="80" autocomplete="name" placeholder="రైతు పేరు" style="display:block;width:100%;box-sizing:border-box;padding:12px;margin-top:5px;border:1px solid #cbd5e1;border-radius:8px"></label>
-<label style="font-weight:600">మొబైల్ నంబర్ *<input id="farmerMobile" required type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10 అంకెల మొబైల్ నంబర్" style="display:block;width:100%;box-sizing:border-box;padding:12px;margin-top:5px;border:1px solid #cbd5e1;border-radius:8px"></label>
-<label style="font-weight:600">గ్రామం *<input id="farmerVillage" required maxlength="80" placeholder="గ్రామం పేరు" style="display:block;width:100%;box-sizing:border-box;padding:12px;margin-top:5px;border:1px solid #cbd5e1;border-radius:8px"></label>
-<label style="font-weight:600">కావలసిన సేవ *<select id="farmerService" required style="display:block;width:100%;box-sizing:border-box;padding:12px;margin-top:5px;border:1px solid #cbd5e1;border-radius:8px"><option value="">సేవ ఎంచుకోండి</option><option value="Farmer ID PDF Download - Rs.60">Farmer ID PDF Download – ₹60</option><option value="Farmer ID PVC Card - Rs.150">Farmer ID PVC Card – ₹150</option></select></label>
-<p style="font-size:13px;color:#526174;margin:0">ఆధార్ నంబర్‌ను ఈ ఫారంలో నమోదు చేయవద్దు. అవసరమైన ఆధార్ కాపీ లేదా ఇతర పత్రాలను WhatsApp చాట్‌లో మీరు స్వయంగా పంపవచ్చు.</p>
-<label style="display:flex;gap:8px;align-items:flex-start;font-size:14px"><input id="farmerConsent" type="checkbox" required style="margin-top:4px"> నేను ఇచ్చిన వివరాలను Farmer ID సేవ కోసం TEJA COMMUNICATION‌కు WhatsApp ద్వారా పంపడానికి అంగీకరిస్తున్నాను.</label>
-<button class="btn primary" type="submit" style="border:0;cursor:pointer">WhatsApp ద్వారా అప్లై చేయండి</button>
-</form>
-</div>
+<h2 class="section-title">ఆన్‌లైన్‌లో సేవ కోసం సంప్రదించండి</h2>
 <p class="sub">మీ వివరాలు WhatsApp ద్వారా పంపండి. అవసరమైన పత్రాలను ముందుగా నిర్ధారించుకోండి.</p>
 <div style="text-align:center"><a class="btn primary" href="https://wa.me/919010222699?text=TEJA%20COMMUNICATION%20-%20Online%20Service%20Request">Start WhatsApp Application</a></div>
 <ol class="steps"><li>మీకు కావలసిన సేవ పేరు పంపండి.</li><li>మీ పేరు మరియు సంప్రదింపు నంబర్ తెలియజేయండి.</li><li>అవసరమైన పత్రాలు, ఫీజు వివరాలు సెంటర్‌తో నిర్ధారించుకోండి.</li><li>దరఖాస్తు స్థితి కోసం WhatsApp లేదా ఫోన్ ద్వారా సంప్రదించండి.</li></ol>
@@ -166,16 +153,6 @@ footer{background:#071f3d;color:#dce8f6;text-align:center;padding:22px 6%;font-s
 <footer>© <span id="year"></span> TEJA COMMUNICATION MEE SEVA &amp; CSC CENTER. All rights reserved.</footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
-function sendFarmerIdApplication(event){
- event.preventDefault();
- const name=document.getElementById('farmerName').value.trim();
- const mobile=document.getElementById('farmerMobile').value.trim();
- const village=document.getElementById('farmerVillage').value.trim();
- const service=document.getElementById('farmerService').value;
- const message='TEJA COMMUNICATION - FARMER ID APPLICATION\nరైతు పేరు: '+name+'\nమొబైల్: '+mobile+'\nగ్రామం: '+village+'\nసేవ: '+service+'\nదయచేసి నా Farmer ID సేవను ప్రాసెస్ చేయండి.';
- window.open('https://wa.me/919010222699?text='+encodeURIComponent(message),'_blank','noopener');
-}
-
 let english=false;
 function toggleLang(){
  english=!english;
